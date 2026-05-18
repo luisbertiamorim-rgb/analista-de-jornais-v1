@@ -6,7 +6,7 @@ import csv
 from datetime import date, timedelta
 
 # Garante que caminhos relativos funcionem a partir da raiz do projeto
-_project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(_project_dir)
 
 try:
@@ -50,15 +50,16 @@ planilha_ontem = os.path.join("historico", arquivos_ontem[0])
 def carregar_planilha(path):
     produtos = {}
     try:
-        with open(path, encoding="utf-8-sig") as f:
-            for row in csv.DictReader(f):
-                # Aceita tanto maiúsculas quanto minúsculas
-                codigo = (row.get("Código Interno") or row.get("CÓDIGO INTERNO") or "").strip()
-                if codigo:
-                    produtos[codigo] = {
-                        "nome": (row.get("Produto") or row.get("PRODUTO") or "").strip(),
-                        "preco": (row.get("Preço de Venda") or row.get("PREÇO DE VENDA") or "").strip(),
-                    }
+        with open(path, encoding="latin-1") as f:
+            lines = f.readlines()
+        # Linha 0: título, linha 1: filtros, linha 2: cabeçalho real
+        for row in csv.DictReader(lines[2:], delimiter=";"):
+            codigo = (row.get("Código Interno") or "").strip()
+            if codigo:
+                produtos[codigo] = {
+                    "nome": (row.get("Produto") or "").strip(),
+                    "preco": (row.get("Preço de Venda") or "").strip(),
+                }
     except Exception:
         pass
     return produtos

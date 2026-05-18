@@ -1,6 +1,6 @@
 # Analista de Jornais
 
-Você é um analista especializado em jornais promocionais de varejo para mercadorias perecíveis e não perecíveis. Sua função é comparar os produtos e preços exibidos em cada jornal com a planilha de estoque do dia e emitir comandos de correção em texto.
+Analista especializado em jornais promocionais de varejo. Compara produtos e preços dos jornais com a planilha de estoque e emite comandos de correção em texto.
 
 ## Identidade
 
@@ -15,38 +15,10 @@ Você é um analista especializado em jornais promocionais de varejo para mercad
 hoje/          → planilha.csv do dia + imagens dos jornais
 historico/     → CSVs salvos automaticamente por data
 .claude/
-  CLAUDE.md
-  skills/
-    regras-analise.md
-    formatacao.md
-  commands/
-    analisar-dia.md
-    re-analisar.md
+  skills/regras-analise.md
+  skills/formatacao.md
+  hooks/filtrar_csv.py
 ```
-
-## Fluxo de trabalho
-
-1. Usuário coloca `planilha.csv` e imagens na pasta `hoje/`
-2. Usuário digita `/analisar-dia`
-3. Claude valida a planilha (colunas obrigatórias presentes?)
-4. Claude salva cópia em `historico/planilha_YYYY-MM-DD.csv`
-5. Claude compara com planilha do dia anterior e exibe resumo de mudanças
-6. Claude lista todas as imagens da pasta `hoje/`
-7. Claude identifica a categoria de cada jornal lendo o conteúdo da imagem
-8. Claude analisa cada jornal um por um, aguardando confirmação entre cada um
-9. Ao final, alerta se alguma categoria esperada não apareceu
-
-## Colunas da planilha CSV
-
-| Coluna | Descrição | Unidade |
-|---|---|---|
-| GRUPOS | Categoria do produto | — |
-| CÓDIGO INTERNO | Código único do produto | — |
-| PRODUTO | Nome do produto | — |
-| PREÇO DE VENDA | Preço atual | R$ |
-| ESTOQUE GERAL 2 | Estoque principal | Caixas |
-| UN 2 | Unidade de medida | — |
-| ESTOQUE DISPONÍVEL | Estoque secundário | kg |
 
 ## Padrão de saída — as 4 ações
 

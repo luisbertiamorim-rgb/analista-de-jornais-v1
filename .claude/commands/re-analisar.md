@@ -14,7 +14,10 @@ Exemplo: `/re-analisar frango` ou `/re-analisar jornal3.jpg`
    - Se for nome de arquivo: localizar diretamente em `hoje/`
    - Se for categoria: localizar a imagem que pertence a essa categoria
 
-2. Verificar se a planilha já está carregada na sessão. Se não estiver, carregar `hoje/planilha.csv`.
+2. Identificar a categoria do jornal lendo a imagem. Carregar apenas os produtos da categoria executando:
+   ```
+   python ".claude/hooks/filtrar_csv.py" "[categoria]"
+   ```
 
 3. Analisar o jornal do zero, aplicando todas as regras de `skills/regras-analise.md`.
 
