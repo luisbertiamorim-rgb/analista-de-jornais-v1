@@ -24,7 +24,32 @@ Inicia a análise completa do dia.
 8. Analisar cada jornal seguindo as regras em `skills/regras-analise.md`, um por vez:
    - Exibir: "Analisando jornal [N] de [total] — Categoria: [categoria]"
    - Emitir as ações no padrão definido no CLAUDE.md
+   - Guardar internamente as correções deste jornal (lista de strings, uma por ação)
    - Perguntar: "Confirma? Posso passar para o próximo jornal."
    - Aguardar confirmação antes de continuar
 
 9. Após todos os jornais, verificar categorias faltando e emitir alertas conforme `skills/regras-analise.md`.
+
+10. Gerar o arquivo `hoje/resultado.json` com todas as análises do dia no seguinte formato:
+    ```json
+    {
+      "data": "YYYY-MM-DD",
+      "jornais": [
+        {
+          "categoria": "Nome da categoria",
+          "imagem": "hoje/nome_exato_do_arquivo.jpg",
+          "correcoes": ["Ação 1", "Ação 2"]
+        }
+      ]
+    }
+    ```
+    - Usar o caminho relativo exato da imagem como aparece na pasta `hoje/`
+    - Se o jornal não tiver nenhuma ação, deixar `"correcoes": []`
+    - Usar a data de hoje no campo `"data"`
+
+11. Executar o script Python para gerar o documento Word usando o Bash tool:
+    ```
+    "C:\Users\luish\AppData\Local\Programs\Python\Python311\python.exe" ".claude/hooks/gerar_word.py"
+    ```
+    - Exibir o caminho do arquivo gerado para o usuário
+    - O arquivo será salvo em `hoje/Jornais_YYYY-MM-DD.docx`
