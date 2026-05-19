@@ -17,7 +17,11 @@ historico/     → CSVs salvos automaticamente por data
 .claude/
   skills/regras-analise.md
   skills/formatacao.md
-  hooks/filtrar_csv.py
+  hooks/filtrar_csv.py         → filtra planilha por categoria (chamado pelo Claude)
+  hooks/dividir_jornal.py      → divide imagem densa em 4 seções (chamado pelo Claude)
+  hooks/gerar_word.py          → gera documento Word ao final (chamado pelo Claude)
+  hooks/validar_planilha.py    → bloqueia CSV inválido antes de ler (PreToolUse)
+  hooks/salvar_historico.py    → salva histórico e compara com ontem (PostToolUse)
 ```
 
 ## Padrão de saída — as 4 ações
