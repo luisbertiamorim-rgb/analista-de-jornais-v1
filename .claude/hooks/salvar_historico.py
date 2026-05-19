@@ -46,14 +46,15 @@ planilha_ontem = os.path.join("historico", arquivos_ontem[0])
 def carregar_planilha(path):
     produtos = {}
     try:
-        with open(path, encoding="utf-8-sig") as f:
-            for row in csv.DictReader(f):
-                codigo = (row.get("Codigo_Interno") or "").strip()
-                if codigo:
-                    produtos[codigo] = {
-                        "nome": (row.get("Produto") or "").strip(),
-                        "preco": (row.get("Preco_de_Venda") or "").strip(),
-                    }
+        with open(path, encoding="latin-1") as f:
+            lines = f.readlines()
+        for row in csv.DictReader(lines[2:], delimiter=";"):
+            codigo = (row.get("C\xf3digo Interno") or "").strip()
+            if codigo:
+                produtos[codigo] = {
+                    "nome": (row.get("Produto") or "").strip(),
+                    "preco": (row.get("Pre\xe7o de Venda") or "").strip(),
+                }
     except Exception:
         pass
     return produtos

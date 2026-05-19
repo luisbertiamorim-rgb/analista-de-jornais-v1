@@ -26,14 +26,15 @@ if not os.path.exists(file_path):
     sys.exit(0)
 
 colunas_obrigatorias = [
-    "grupo", "codigo_interno", "produto",
-    "preco_de_venda", "estoque_geral", "un", "estoque_disponivel"
+    "grupo", "c\xf3digo interno", "produto",
+    "pre\xe7o de venda", "estoque geral 2", "un. 2", "estoque dispon\xedvel"
 ]
 
 try:
-    with open(file_path, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        colunas_presentes = [c.lower() for c in (reader.fieldnames or [])]
+    with open(file_path, encoding="latin-1") as f:
+        lines = f.readlines()
+    reader = csv.DictReader(lines[2:], delimiter=";")
+    colunas_presentes = [c.lower() for c in (reader.fieldnames or [])]
 except Exception as e:
     print(json.dumps({
         "decision": "block",

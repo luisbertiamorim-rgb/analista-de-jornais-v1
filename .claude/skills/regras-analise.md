@@ -35,6 +35,7 @@ As categorias abaixo **nunca** recebem ação Trocar. Todos os produtos dessas c
 - Óleos
 - Queijo Muçarela
 - Manteiga e derivados
+- Peixes (tilápia, sardinha, pangasius, merluza, etc.)
 
 ---
 
@@ -43,6 +44,34 @@ As categorias abaixo **nunca** recebem ação Trocar. Todos os produtos dessas c
 - Jornais de **Frango**: exatamente **12 itens**
 - Jornais de **Suíno**: exatamente **12 itens**
 - **Demais categorias**: todo produto da planilha com estoque deve constar no jornal — gerar Colocar para qualquer ausente
+
+---
+
+## Regra de jornal de Queijo Muçarela
+
+**Produtos permitidos neste jornal:**
+- Queijo Muçarela (todas as marcas com estoque — gerar Colocar para qualquer ausente)
+- Queijo Coalho somente na forma **peça** (ex: "PECA", "PÇS") — gerar Colocar para peças ausentes com estoque
+
+**Produtos que NÃO entram neste jornal (não gerar Colocar):**
+- Queijo Coalho Espeto
+- Queijo Coalho Temperado (TEMP.)
+- Queijo Coalho em outros formatos (ex: 12x0,340)
+- Queijo Muçarela Saco
+- Queijo Prato, Queijo Minas, Parmesão e demais tipos
+
+---
+
+## Regra de jornal de Frios (Presunto / Apresuntado / Mortadela / Bacon)
+
+**Presunto, Apresuntado e Mortadela:** todos os produtos da planilha com estoque devem constar no jornal — gerar Colocar para qualquer ausente.
+
+**Bacon — ordem de prioridade:**
+
+1. **Prioridade 1 — Manta, Pernil e Paleta:** devem estar presentes no jornal. Gerar Colocar para qualquer um ausente na planilha com estoque.
+2. **Prioridade 2 — Cubos e Fatiado:**
+   - Se já estiverem no jornal: aplicar apenas Trocar se houver similar mais barato na planilha.
+   - Se não estiverem no jornal: gerar Colocar para ao menos 2 produtos dessas subcategorias.
 
 ---
 
@@ -64,10 +93,14 @@ Nesse caso, manter o mais barato e aplicar Retirar no outro.
 
 ## Regra de jornal de marca exclusiva
 
+**Identificação:** Ao ler a imagem do jornal, verificar se todos os produtos pertencem a uma única marca. Se sim, classificar imediatamente como jornal de marca exclusiva antes de iniciar a análise.
+
 Se todos os produtos visíveis no jornal pertencem a uma única marca, o jornal é exclusivo dessa marca:
-- Ação **Colocar**: sugerir apenas produtos dessa mesma marca que estejam na planilha com estoque
+- Ação **Colocar**: sugerir apenas produtos dessa mesma marca que estejam na planilha com estoque — nunca sugerir produtos de outras marcas
 - Ação **Trocar**: nunca trocar por produto de outra marca
 - Se a marca tiver menos produtos disponíveis do que o mínimo exigido, registrar como observação — a restrição de marca se sobrepõe ao mínimo de itens
+
+**Exceção fixa — jornal Valle Del Plata:** O Tomate Seco em Conserva Cheff D'Casa sempre acompanha os produtos Valle Del Plata. A presença desse produto não descaracteriza o jornal como exclusivo Valle Del Plata.
 
 ---
 

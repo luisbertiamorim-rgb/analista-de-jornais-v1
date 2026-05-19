@@ -29,21 +29,19 @@ if not os.path.exists(planilha):
 
 rows = []
 modo = "grupo"
-with open(planilha, encoding="utf-8-sig") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        grupos = (row.get("Grupo") or "").upper().strip()
-        if termo in grupos:
-            rows.append(row)
+with open(planilha, encoding="latin-1") as f:
+    lines = f.readlines()
+for row in csv.DictReader(lines[2:], delimiter=";"):
+    grupos = (row.get("Grupo") or "").upper().strip()
+    if termo in grupos:
+        rows.append(row)
 
 if not rows:
     modo = "produto"
-    with open(planilha, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            produto = (row.get("Produto") or "").upper().strip()
-            if termo in produto:
-                rows.append(row)
+    for row in csv.DictReader(lines[2:], delimiter=";"):
+        produto = (row.get("Produto") or "").upper().strip()
+        if termo in produto:
+            rows.append(row)
 
 if not rows:
     print(f"Nenhum produto encontrado para '{termo}'.")
@@ -51,15 +49,15 @@ if not rows:
 
 def status_estoque(row):
     produto = (row.get("Produto") or "").upper()
-    est_geral = (row.get("Estoque_Geral") or "0").strip()
-    est_disp = (row.get("Estoque_Disponivel") or "0").strip()
+    est_geral = (row.get("Estoque Geral 2") or "0").strip()
+    est_disp = (row.get("Estoque Dispon\xedvel") or "0").strip()
     eh_excecao = any(exc in produto for exc in EXCECOES_ESTOQUE_DISPONIVEL)
     try:
-        geral = float(est_geral)
+        geral = float(est_geral.replace(".", "").replace(",", "."))
     except ValueError:
         geral = 0.0
     try:
-        disp = float(est_disp)
+        disp = float(est_disp.replace(".", "").replace(",", "."))
     except ValueError:
         disp = 0.0
     if eh_excecao:
@@ -75,16 +73,16 @@ for row in rows:
 print(f"{len(rows)} produtos | {'GRUPO' if modo == 'grupo' else 'PRODUTO'} contendo '{termo}' | {len(disponiveis)} disponiveis, {len(sem_estoque)} sem estoque:\n")
 
 for row, marcador in disponiveis:
-    codigo = (row.get("Codigo_Interno") or "").strip()
+    codigo = (row.get("C\xf3digo Interno") or "").strip()
     produto = (row.get("Produto") or "").strip()
-    preco = (row.get("Preco_de_Venda") or "").strip()
-    unid = (row.get("Un") or "").strip()
+    preco = (row.get("Pre\xe7o de Venda") or "").strip()
+    unid = (row.get("Un. 2") or "").strip()
     print(f"{codigo} | {produto} | R$ {preco} | {unid} | {marcador}")
 
 if sem_estoque:
     print(f"\n--- SEM ESTOQUE ({len(sem_estoque)}) ---")
     for row, marcador in sem_estoque:
-        codigo = (row.get("Codigo_Interno") or "").strip()
+        codigo = (row.get("C\xf3digo Interno") or "").strip()
         produto = (row.get("Produto") or "").strip()
-        preco = (row.get("Preco_de_Venda") or "").strip()
+        preco = (row.get("Pre\xe7o de Venda") or "").strip()
         print(f"{codigo} | {produto} | R$ {preco} | {marcador}")
