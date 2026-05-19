@@ -5,8 +5,8 @@ Inicia a análise completa do dia.
 1. Verificar se `hoje/planilha.csv` existe. Se não existir, parar e avisar:
    > "Planilha não encontrada. Coloque o arquivo `planilha.csv` na pasta `hoje/` antes de continuar."
 
-2. Ler apenas a terceira linha de `hoje/planilha.csv` (offset=2, limit=1) para validar se as colunas obrigatórias estão presentes: Grupo, Código Interno, Produto, Preço de Venda, Estoque Geral 2, Un. 2, Estoque Disponível. Se faltar alguma, parar e avisar qual coluna está ausente.
-   - O hook `salvar_historico.py` executará automaticamente neste momento: salvará cópia em `historico/` e exibirá a comparação com o dia anterior.
+2. Ler a primeira linha de `hoje/planilha.csv` (offset=0, limit=1) para validar se as colunas obrigatórias estão presentes: Grupo, Codigo_Interno, Produto, Preco_de_Venda, Estoque_Geral, Un, Estoque_Disponivel. Se faltar alguma, parar e avisar qual coluna está ausente.
+   - O hook `salvar_historico.py` executará automaticamente ao ler o CSV completo: salvará cópia em `historico/` e exibirá a comparação com o dia anterior.
 
 3. Listar todas as imagens presentes na pasta `hoje/` (jpg, jpeg, png, webp).
 
