@@ -31,6 +31,7 @@ As categorias abaixo **nunca** recebem ação Trocar. Todos os produtos dessas c
 - Vegetais (cenoura, couve-flor, batata, alho, cebola, etc.)
 - Linguiça Calabresa
 - Linguiça Toscana
+- Salsicha
 - Óleos
 - Queijo Muçarela
 - Manteiga e derivados
@@ -41,7 +42,7 @@ As categorias abaixo **nunca** recebem ação Trocar. Todos os produtos dessas c
 
 - Jornais de **Frango**: exatamente **12 itens**
 - Jornais de **Suíno**: exatamente **12 itens**
-- Demais categorias: sem quantidade mínima definida
+- **Demais categorias**: todo produto da planilha com estoque deve constar no jornal — gerar Colocar para qualquer ausente
 
 ---
 
@@ -58,6 +59,15 @@ Nesse caso, manter o mais barato e aplicar Retirar no outro.
 - Cada jornal pertence a uma única categoria
 - Nunca misturar categorias (frango não entra no jornal de carne; suíno não entra no jornal de frango)
 - Identificar a categoria lendo o conteúdo da imagem — nunca pelo nome do arquivo
+
+---
+
+## Regra de jornal de marca exclusiva
+
+Se todos os produtos visíveis no jornal pertencem a uma única marca, o jornal é exclusivo dessa marca:
+- Ação **Colocar**: sugerir apenas produtos dessa mesma marca que estejam na planilha com estoque
+- Ação **Trocar**: nunca trocar por produto de outra marca
+- Se a marca tiver menos produtos disponíveis do que o mínimo exigido, registrar como observação — a restrição de marca se sobrepõe ao mínimo de itens
 
 ---
 
@@ -104,9 +114,31 @@ Os produtos abaixo têm ESTOQUE GERAL 2 zerado por padrão operacional. Para ele
 
 ---
 
+## Leitura de imagem — quando acionar o corte
+
+Se não for possível ler todos os nomes e códigos com segurança, executar **antes de iniciar a análise**:
+
+```
+python ".claude/hooks/dividir_jornal.py" "<caminho_da_imagem>"
+```
+
+O script gera 4 seções (S1 a S4) em `hoje/secoes/`. Acionar sempre que:
+- O jornal tiver mais de ~12 produtos visíveis
+- Algum nome ou código estiver ilegível na imagem original
+- Houver dúvida sobre preço ou código de qualquer produto
+
+---
+
 ## Regra de miúdos
 
 Produtos classificados como MIÚDOS pertencem a um jornal próprio e exclusivo. Não entram em jornais de outras categorias.
+
+Os produtos abaixo **nunca** devem aparecer em nenhum jornal — aplicar Retirar se presentes, nunca gerar Colocar:
+- Papilas
+- Timo
+- Aorta
+- Omaso
+- Retículo
 
 ---
 

@@ -22,26 +22,34 @@ if not os.path.exists(planilha):
     sys.exit(1)
 
 rows = []
-with open(planilha, encoding="latin-1") as f:
-    lines = f.readlines()
+modo = "grupo"
+with open(planilha, encoding="utf-8-sig") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        grupos = (row.get("Grupo") or "").upper().strip()
+        if termo in grupos:
+            rows.append(row)
 
-# Linha 0: título, linha 1: filtros, linha 2: cabeçalho real
-reader = csv.DictReader(lines[2:], delimiter=";")
-for row in reader:
-    grupos = (row.get("Grupo") or "").upper().strip()
-    if termo in grupos:
-        rows.append(row)
+# fallback: busca por nome do produto quando nenhum grupo bate
+if not rows:
+    modo = "produto"
+    with open(planilha, encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            produto = (row.get("Produto") or "").upper().strip()
+            if termo in produto:
+                rows.append(row)
 
 if not rows:
     print(f"Nenhum produto encontrado para '{termo}'.")
     sys.exit(0)
 
-print(f"{len(rows)} produtos | GRUPO contendo '{termo}':\n")
+print(f"{len(rows)} produtos | {'GRUPO' if modo == 'grupo' else 'PRODUTO'} contendo '{termo}':\n")
 for row in rows:
-    codigo = (row.get("Código Interno") or "").strip()
+    codigo = (row.get("Codigo_Interno") or "").strip()
     produto = (row.get("Produto") or "").strip()
-    preco = (row.get("Preço de Venda") or "").strip()
-    est = (row.get("Estoque Geral 2") or "").strip()
-    unid = (row.get("Un. 2") or "").strip()
-    disp = (row.get("Estoque Disponível") or "").strip()
+    preco = (row.get("Preco_de_Venda") or "").strip()
+    est = (row.get("Estoque_Geral") or "").strip()
+    unid = (row.get("Un") or "").strip()
+    disp = (row.get("Estoque_Disponivel") or "").strip()
     print(f"{codigo} | {produto} | R$ {preco} | Est:{est} {unid} | Disp:{disp}")

@@ -46,3 +46,4 @@ COPA LOMBO SEM OSSO (SOBREPALETA) ECOFRIGO
 - Aplicar em **todo** nome de produto exibido nas ações Trocar e Colocar
 - Não aplicar ao nome que aparece na imagem do jornal — esse deve ser transcrito exatamente como está
 - O código interno (número separado) continua sendo exibido como campo próprio, nunca embutido no nome
+
